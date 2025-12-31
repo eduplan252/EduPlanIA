@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlan IA - Eva 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #fb7185;
+            --secondary: #be185d;
+            --bg: #fff1f2;
+            --glass: rgba(255, 255, 255, 0.9);
+            --shadow: 0 8px 32px 0 rgba(251, 113, 133, 0.2);
+            --texto: #4c0519;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            color: var(--texto);
+            margin: 0;
+            padding: 15px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 28px;
+            padding: 25px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Logotipo */
+        .logo-circle {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 22px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 10px 20px rgba(251, 113, 133, 0.4);
+            font-size: 40px; color: white;
+        }
+
+        h1 { font-size: 30px; margin: 0; font-weight: 800; background: linear-gradient(to right, #be185d, #fb7185); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Formulários */
+        label { display: block; text-align: left; font-size: 11px; font-weight: 800; color: #be185d; margin-top: 15px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+        input, select {
+            width: 100%; padding: 14px; margin-top: 6px;
+            border-radius: 14px; border: 1.5px solid #fecdd3;
+            background: white; font-size: 15px; outline: none;
+            transition: 0.3s; box-sizing: border-box; color: var(--texto);
+        }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.1); }
+
+        /* Botões de Ferramentas */
+        .grid-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0; }
+        
+        .btn-tool {
+            background: white; border: 1.5px solid #fecdd3; padding: 14px;
+            border-radius: 16px; cursor: pointer; transition: 0.3s;
+            font-weight: 600; color: #be185d; font-size: 13px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-tool.selected { background: var(--primary); color: white; border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(251, 113, 133, 0.3); }
+
+        .btn-main {
+            background: linear-gradient(135deg, #fb7185 0%, #be185d 100%);
+            color: white; border: none; padding: 18px; border-radius: 16px;
+            width: 100%; font-size: 16px; font-weight: 800; cursor: pointer;
+            margin-top: 20px; box-shadow: 0 6px 20px rgba(190, 24, 93, 0.3); transition: 0.3s;
+        }
+        .btn-main:hover { opacity: 0.9; }
+
+        /* Resultado IA */
+        .resultado {
+            display:none; margin-top:20px; padding:22px; background: #fff;
+            border-radius:20px; text-align: left; border-left: 6px solid var(--primary);
+            white-space: pre-wrap; font-size: 14px; line-height: 1.7; box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .img-box {
+            width: 100%; height: 160px; background: #fff5f5;
+            border-radius: 18px; border: 2px dashed #fecdd3;
+            margin: 15px 0; display: flex; align-items: center;
+            justify-content: center; color: var(--primary); font-weight: 700; font-size: 12px; text-align: center; padding: 10px;
+        }
+
+        /* Botão Flutuante e Modal */
+        #btn-flutuante {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #be185d; color: white; padding: 18px 25px;
+            border-radius: 50px; font-weight: 800; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25); z-index: 100;
+            display: none; animation: float 3s ease-in-out infinite; font-size: 14px;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+        #modal-premium {
+            display:none; position: fixed; top:0; left:0; width:100%; height:100%;
+            background: rgba(76, 5, 25, 0.5); backdrop-filter: blur(6px);
+            z-index:2000; align-items:center; justify-content:center;
+        }
+        .modal-content {
+            background: white; padding: 35px; border-radius: 32px;
+            width: 85%; max-width: 340px; text-align: center;
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="btn-flutuante" onclick="abrirModal()">💎 ATIVAR PREMIUM</div>
+
+    <div id="modal-premium">
+        <div class="modal-content">
+            <span style="font-size: 50px;">👑</span>
+            <h2 style="margin: 15px 0; color: var(--texto);">Plano Premium</h2>
+            <div style="font-size: 36px; font-weight: 900; color: #be185d; margin: 10px 0;">R$ 119,90</div>
+            <p style="font-size: 14px; color: #64748b; line-height: 1.5;">Libere Correção por Câmera, Scanner de Livros e Provas Ilimitadas com IA.</p>
+            <a href="https://wa.me/5579999905301?text=Olá!%20Quero%20ativar%20meu%20Plano%20Premium%20do%20EduPlan" target="_blank" class="btn-main" style="display:block; text-decoration:none;">ADQUIRIR AGORA</a>
+            <button onclick="fecharModal()" style="background:none; border:none; color:#94a3b8; margin-top:20px; font-weight:700; cursor:pointer; font-size: 13px;">FECHAR</button>
+        </div>
+    </div>
+
+    <div id="login" class="container">
+        <div class="logo-circle">🌸</div>
+        <h1>EduPlan IA</h1>
+        <p style="color: #94a3b8; font-size: 15px; margin-top: 5px;">Assistente Pedagógica Eva 2026</p>
+        
+        <div style="margin-top: 30px;">
+            <label>Senha de Acesso</label>
+            <input type="password" id="senha" placeholder="Digite sua senha">
+            <button class="btn-main" onclick="logar()">ENTRAR NO SISTEMA</button>
+        </div>
+        
+        <p style="font-size: 12px; margin-top: 30px; color: #be185d;">Suporte: <b>(79) 99990-5301</b></p>
+    </div>
+
+    <div id="app" class="container" style="display:none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <button class="btn-tool" style="padding: 10px 18px;" onclick="location.reload()">⬅ Sair</button>
+            <div id="status-user"></div>
+        </div>
+
+        <label>O que deseja criar hoje?</label>
+        <div class="grid-tools">
+            <button class="btn-tool selected" id="btn-Plano" onclick="setFunc('Plano')">📚 Plano Aula</button>
+            <button class="btn-tool" id="btn-Texto" onclick="setFunc('Texto')">📖 Texto Aluno</button>
+            <button class="btn-tool" id="btn-Prova" onclick="setFunc('Prova')">📝 Criar Prova</button>
+            <button class="btn-tool" id="btn-Mapa" onclick="setFunc('Mapa')">🧠 Mapa Mental</button>
+            <button class="btn-tool" style="background:#fff1f2; border-color:#fecdd3;" onclick="setFunc('Camera')">📸 Câmera IA</button>
+            <button class="btn-tool" style="background:#fff1f2; border-color:#fecdd3;" onclick="setFunc('Scan')">🔍 Scanner</button>
+        </div>
+
+        <label>Nível de Ensino</label>
+        <select id="nivel" onchange="atualizarTudo()">
+            <option value="Alfabetização">Educação Infantil / Alfabetização</option>
+            <option value="Fundamental I">Fundamental I (1º ao 5º ano)</option>
+            <option value="Fundamental II">Fundamental II (6º ao 9º ano)</option>
+            <option value="Médio">Ensino Médio</option>
+        </select>
+
+        <div style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+                <label>Série / Ano</label>
+                <select id="serie"></select>
+            </div>
+            <div style="flex: 1;">
+                <label>Matéria</label>
+                <select id="materia"></select>
+            </div>
+        </div>
+
+        <label>Assunto ou Tema</label>
+        <input type="text" id="assunto" placeholder="Ex: Higiene, Frações, Verbos...">
+
+        <button class="btn-main" onclick="gerar()">✨ GERAR COM INTELIGÊNCIA ARTIFICIAL</button>
+
+        <div id="resultado" class="resultado"></div>
+    </div>
+
+    <script>
+        let isPremium = false;
+        let funcAtual = "Plano";
+
+        function logar() {
+            const s = document.getElementById('senha').value.trim();
+            // Senha Premium: 150718 | Senha Básica: 2026
+            if(s === "150718" || s === "2026") {
+                isPremium = (s === "150718");
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('app').style.display = 'block';
+                document.getElementById('status-user').innerHTML = isPremium ? 
+                    '<span style="color:#be185d; font-weight:800; font-size:12px;">👑 PREMIUM</span>' : 
+                    '<span style="color:#94a3b8; font-weight:700; font-size:12px;">BÁSICO</span>';
+                
+                if(!isPremium) document.getElementById('btn-flutuante').style.display = 'block';
+                atualizarTudo();
+            } else { 
+                alert("Senha inválida! Peça seu acesso: (79) 99990-5301"); 
+            }
+        }
+
+        function abrirModal() { document.getElementById('modal-premium').style.display = 'flex'; }
+        function fecharModal() { document.getElementById('modal-premium').style.display = 'none'; }
+
+        function setFunc(f) {
+            document.querySelectorAll('.btn-tool').forEach(b => b.classList.remove('selected'));
+            if(document.getElementById('btn-'+f)) document.getElementById('btn-'+f).classList.add('selected');
+            funcAtual = f;
+        }
+
+        function atualizarTudo() {
+            const n = document.getElementById('nivel').value;
+            const s = document.getElementById('serie');
+            const m = document.getElementById('materia');
+            s.innerHTML = ""; m.innerHTML = "";
+            let series = [], materias = [];
+
+            if(n === "Alfabetização") {
+                series = ["Berçário", "Maternal 1", "Maternal 2", "Pré-I", "Pré-II"];
+                materias = ["Linguagem", "Raciocínio Lógico", "Natureza e Sociedade", "Artes", "Música", "Psicomotricidade"];
+            } else if(n === "Fundamental I") {
+                series = ["1º Ano", "2º Ano", "3º Ano", "4º Ano", "5º Ano"];
+                materias = ["Português", "Matemática", "História", "Geografia", "Ciências", "Artes", "Inglês", "Ensino Religioso"];
+            } else if(n === "Fundamental II") {
+                series = ["6º Ano", "7º Ano", "8º Ano", "9º Ano"];
+                materias = ["Português", "Matemática", "História", "Geografia", "Ciências", "Inglês", "Artes", "Ensino Religioso", "Produção de Texto"];
+            } else {
+                series = ["1ª Série", "2ª Série", "3ª Série"];
+                materias = ["Literatura", "Gramática", "Redação", "Matemática", "Física", "Química", "Biologia", "História", "Geografia", "Sociologia", "Filosofia", "Inglês", "Espanhol"];
+            }
+            series.forEach(i => s.innerHTML += `<option value="${i}">${i}</option>`);
+            materias.forEach(i => m.innerHTML += `<option value="${i}">${i}</option>`);
+        }
+
+        function gerar() {
+            if((funcAtual === 'Camera' || funcAtual === 'Scan') && !isPremium) {
+                abrirModal(); return;
+            }
+            const res = document.getElementById('resultado');
+            const ass = document.getElementById('assunto').value || "Tema da Aula";
+            const mat = document.getElementById('materia').value;
+            const ser = document.getElementById('serie').value;
+            res.style.display = "block";
+            
+            let img = `<div class="img-box">🖼️ IMAGEM GERADA PELA IA:<br>${ass} (${mat})</div>`;
+            
+            let textoIA = "";
+            if(funcAtual === "Plano") {
+                textoIA = `📋 **PLANO DE AULA COMPLETO (BNCC 2026)**\n**Tema:** ${ass}\n**Matéria:** ${mat} | **Série:** ${ser}\n\n**OBJETIVOS:**\n- Compreender os fundamentos de ${ass}.\n- Praticar habilidades de reflexão crítica.\n\n${img}\n**METODOLOGIA:**\n1. Atividade de sensibilização.\n2. Explicação do conceito com apoio visual.\n3. Exercício de fixação no caderno.\n\n**AVALIAÇÃO:** Participação nas atividades propostas.`;
+            } else if(funcAtual === "Texto") {
+                textoIA = `📖 **TEXTO DIDÁTICO PARA O ALUNO**\n**Assunto:** ${ass}\n\nOlá, aluno! Hoje vamos mergulhar na ${mat} para entender o incrível mundo de **${ass}**. Você sabia que isso faz parte do nosso cotidiano no ${ser}?\n\n${img}\n\nImagine que ${ass} é como uma ferramenta que nos ajuda a... (Texto pedagógico completo gerado pela IA EduPlan).`;
+            } else if(funcAtual === "Prova") {
+                textoIA = `📝 **AVALIAÇÃO DE ${mat.toUpperCase()}**\n**Aluno:** ______________________\n**Série:** ${ser} | **Data:** 2026\n\n**Questão 1:** Defina com suas palavras o que é ${ass}.\n__________________________________________\n\n${img}\n**Questão 2:** Sobre ${ass}, qual a alternativa correta?\nA) Opção Correta.\nB) Opção Incorreta.\n\n**GABARITO:** 1-Pessoal | 2-A`;
+            } else if(funcAtual === "Mapa") {
+                textoIA = `🧠 **MAPA MENTAL: ${ass}**\n\n- **TEMA CENTRAL:** ${ass}\n- **CONEXÃO 1:** Definição Principal.\n- **CONEXÃO 2:** Exemplos Práticos em ${mat}.\n\n${img}\n- **CONEXÃO 3:** Resumo para Estudo.`;
+            }
+            
+            res.innerHTML = textoIA;
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
